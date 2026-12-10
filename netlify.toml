@@ -1,0 +1,16 @@
+# The site lives in the netlify-site/ subfolder: plain static HTML/CSS/JS in
+# public/ plus one Netlify Function (netlify/functions/api.mjs). There is no
+# framework or compile step; Netlify runs `npm install` in the base directory
+# (package-lock.json -> npm) so the function's dependencies are available
+# when it is bundled with esbuild.
+[build]
+  base = "netlify-site"
+  publish = "public"
+  command = "echo 'Balkan Legends: build OK'"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
