@@ -1,0 +1,11 @@
+{
+  "name": "balkan-legends-website",
+  "version": "5.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Balkan Legends Roleplay - website + admin panel (Netlify Functions + Blobs, Google prijava)",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13",
+    "jose": "^6.3.1"
+  }
+}
