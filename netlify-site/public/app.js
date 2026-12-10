@@ -43,15 +43,15 @@ function ext(u){return /^https?:/.test(u)?u:'https://'+u}
 function status(){api('status').then(function(d){
   CFG=d;
   if(d.online===true){$('stState').innerHTML='<span class="dot"></span>Online';$('stPl').textContent=d.players+' / '+(d.max||'?')}
-  else if(d.online===false){$('stState').innerHTML='<span class="dot off"></span>Offline';$('stPl').textContent='–'}
-  else{$('stState').innerHTML='<span class="dot"></span>Uđi i igraj';$('stPl').textContent='–'}
-  $('stReg').textContent=d.season||'–';
+  else if(d.online===false){$('stState').innerHTML='<span class="dot off"></span>Offline';$('stPl').textContent='SOON'}
+  else{$('stState').innerHTML='<span class="dot"></span>Uđi i igraj';$('stPl').textContent='SOON'}
+  $('stReg').textContent=d.season||'SOON';
   if(d.join){var u=d.join.replace(/^https?:\/\//,'');$('joinBtn').href='fivem://connect/'+u;$('ftJoin').href='fivem://connect/'+u;$('ftJoin').textContent='Igraj: '+u;$('copyIp').textContent='Kopiraj '+u;$('copyIp').dataset.v=u}
   if(d.tagline)$('tagline').textContent=d.tagline;
   var an=$('announce');if(d.announcement){$('announceTxt').textContent=d.announcement;an.hidden=false}else an.hidden=true;
   [['discord',['discordBtn','dcBtn2']],['tiktok',['ttBtn']],['youtube',['ytBtn2','ytChannel']]].forEach(function(p){
     p[1].forEach(function(id){var el=$(id);if(d[p[0]]){el.href=ext(d[p[0]]);el.hidden=false}else el.hidden=true})});
-}).catch(function(){$('stState').innerHTML='<span class="dot"></span>Uđi i igraj';$('stPl').textContent='–'})}
+}).catch(function(){$('stState').innerHTML='<span class="dot"></span>Uđi i igraj';$('stPl').textContent='SOON'})}
 
 /* ---------- profil / prijava ---------- */
 function setUserUI(){
